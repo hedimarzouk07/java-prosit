@@ -1,35 +1,20 @@
 package tn.esprit.zoo;
 
-import java.util.Scanner;
-
 public class ZooManagement {
-
-    int nbrCages;
-    String zooName;
 
     public static void main(String[] args) {
 
-        ZooManagement zoo = new ZooManagement();
-        Scanner scanner = new Scanner(System.in);
+        Animal lion = new Animal("Felidae", "Simba", 5, true);
+        Animal elephant = new Animal("Elephantidae", "Dumbo", 10, true);
+        Animal snake = new Animal("Reptile", "Kaa", 3, false);
 
-        do {
-            System.out.print("Enter zoo name: ");
-            zoo.zooName = scanner.nextLine();
-        } while (zoo.zooName.trim().isEmpty());
+        Zoo myZoo = new Zoo("Esprit Zoo", "Tunis", 20);
 
-        do {
-            System.out.print("Enter number of cages: ");
-            while (!scanner.hasNextInt()) {
-                scanner.next();
-            }
-            zoo.nbrCages = scanner.nextInt();
-        } while (zoo.nbrCages <= 0);
+        myZoo.displayZoo();
 
-        System.out.println(
-                "Zoo name: " + zoo.zooName +
-                        ", Number of cages: " + zoo.nbrCages
-        );
-
-        scanner.close();
+        System.out.println(myZoo);
+        System.out.println(lion);
+        System.out.println(elephant);
+        System.out.println(snake);
     }
 }
