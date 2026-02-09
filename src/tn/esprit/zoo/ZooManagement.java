@@ -7,14 +7,33 @@ public class ZooManagement {
         Animal lion = new Animal("Felidae", "Simba", 5, true);
         Animal elephant = new Animal("Elephantidae", "Dumbo", 10, true);
         Animal snake = new Animal("Reptile", "Kaa", 3, false);
+        Animal lionCopy = new Animal("Felidae", "Simba", 5, true);
 
-        Zoo myZoo = new Zoo("Esprit Zoo", "Tunis", 20);
+        Zoo zoo1 = new Zoo("Esprit Zoo", "Tunis", 3);
+        Zoo zoo2 = new Zoo("Africa Zoo", "Sousse", 5);
 
-        myZoo.displayZoo();
+        // ajout
+        System.out.println(zoo1.addAnimal(lion));
+        System.out.println(zoo1.addAnimal(elephant));
+        System.out.println(zoo1.addAnimal(snake));
 
-        System.out.println(myZoo);
-        System.out.println(lion);
-        System.out.println(elephant);
-        System.out.println(snake);
+        // dpassement de capacité
+        System.out.println(zoo1.addAnimal(lionCopy));
+
+        // Affichage
+        zoo1.displayAnimals();
+
+        // Recherche
+        System.out.println("Index Simba: " + zoo1.searchAnimal("Simba"));
+        System.out.println("Index inconnu: " + zoo1.searchAnimal("Tiger"));
+
+        // Suppression
+        zoo1.removeAnimal(elephant);
+        zoo1.displayAnimals();
+
+        // Comparaison
+        zoo2.addAnimal(lion);
+        Zoo bigger = Zoo.compareZoos(zoo1, zoo2);
+        System.out.println("Zoo avec plus d'animaux: " + bigger);
     }
 }
