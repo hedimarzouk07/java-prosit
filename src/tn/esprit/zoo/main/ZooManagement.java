@@ -1,7 +1,6 @@
 package tn.esprit.zoo.main;
 
-import tn.esprit.zoo.entities.Zoo;
-import tn.esprit.zoo.entities.Animal;
+import tn.esprit.zoo.entities.*;
 
 
 public class ZooManagement
@@ -66,8 +65,39 @@ public class ZooManagement
         else   System.out.println("les deux ont le meme nombre d'annimeaux");
 
 
+        Dolphin d1 = new Dolphin();
+        d1.setName("dddd");
+        d1.setAge(5);
+        d1.setFamily("a");
+        d1.setIsMammal(false);
+        d1.setHabitat("mer");
+        d1.setSD(1.5f);
+
+
+        Penguin p1 = new Penguin("pppp" ,"a", 5 , false, "mer" , 100f) ;
+        Aquatic a1 = new Aquatic("pppp" ,"a", 5 , false,"mer" ) ;
+        Terrestrial t1 = new Terrestrial("pppp" ,"a", 5 , false, 4) ;
+
+        System.out.println(d1);
+        System.out.println(p1);
+        System.out.println(t1);
+        System.out.println(a1);
+
+        d1.swim();
+        a1.swim();
+        p1.swim();
+
+
+
+
+
+
+
+
 
     }
+
+
 
 
 
