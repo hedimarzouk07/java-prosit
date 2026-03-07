@@ -17,5 +17,10 @@ public class Penguin extends Aquatic{
     {
         return super.toString() + "swimming depth: " + swimmingDepth ;
     }
+    public void swim()
+    {
+        System.out.println("this Penguin is swimming");
+    }
 }
+
 

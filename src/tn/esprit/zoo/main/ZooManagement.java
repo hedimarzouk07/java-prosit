@@ -50,7 +50,7 @@ public class ZooManagement
 
         }
 
-        belveder.remove(cat );
+        boolean j = belveder.remove(cat );
         System.out.println(belveder);
 
         if (belveder.isFull())
@@ -74,18 +74,39 @@ public class ZooManagement
         d1.setSD(1.5f);
 
 
-        Penguin p1 = new Penguin("pppp" ,"a", 5 , false, "mer" , 100f) ;
-        Aquatic a1 = new Aquatic("pppp" ,"a", 5 , false,"mer" ) ;
+        Penguin p1 = new Penguin("pppp" ,"a", 5 , false, "mer" , 100) ;
+        Penguin p2 = new Penguin("pppp" ,"a", 5 , false,"mer",10 ) ;
+        Penguin p3 = new Penguin("pppp" ,"a", 5 , false,"mer",100000 ) ;
+        Penguin p4 = new Penguin("pppp" ,"a", 5 , false,"mer",100000 ) ;
+
+
         Terrestrial t1 = new Terrestrial("pppp" ,"a", 5 , false, 4) ;
 
         System.out.println(d1);
         System.out.println(p1);
         System.out.println(t1);
-        System.out.println(a1);
+        System.out.println(p2);
 
         d1.swim();
-        a1.swim();
         p1.swim();
+        p1.swim();
+
+        belveder.addAcuatic(p1);
+        belveder.addAcuatic(p2);
+        belveder.addAcuatic(p4);
+        belveder.addAcuatic(d1);
+        belveder.displayzoo();
+
+
+        float s = belveder.maxDepth() ;
+        System.out.println("max = " + s) ;
+
+        belveder.displayN();
+
+        boolean e = p3.equals(p4) ;
+        if (e) System.out.println("oui c'est egale");
+
+
 
 
 
