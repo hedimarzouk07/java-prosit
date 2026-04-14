@@ -26,13 +26,9 @@ public class Animal {
         this.family = family ;
     }
 
-    public void setAge(int a)
-    {
-        if ( a >= 0 ){
-            this.age = a ;}
-        else{
-            System.out.println("Age cannot be negative") ;
-        }}
+    public void setAge(int a) {
+        this.age = a;
+    }
     public String getName()
     {
         return name ;

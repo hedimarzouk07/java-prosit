@@ -1,6 +1,7 @@
 package tn.esprit.zoo.entities;
 import tn.esprit.zoo.entities.* ;
-
+import tn.esprit.zoo.exceptions.ZooFullException;
+import tn.esprit.zoo.exceptions.InvalidAgeException;
 
 public class Zoo {
     private final tn.esprit.zoo.entities.Animal[] Animals;
@@ -61,18 +62,26 @@ public class Zoo {
 
     }
 
-    public boolean addAnimal(tn.esprit.zoo.entities.Animal a) {
-        if (!isFull()) {
-            for (tn.esprit.zoo.entities.Animal an : Animals) {
-                if (searchAnimal(a) != -1)
-                    return false;
-            }
-            Animals[cac] = a;
-            cac++;
-            return true;
-        }
-        return false;
 
+    public void addAnimal(Animal a) throws ZooFullException, InvalidAgeException {
+
+        // ✅ Vérification âge
+        if (a.getAge() < 0) {
+            throw new InvalidAgeException();
+        }
+
+        // ✅ Vérification zoo plein
+        if (this.cac >= 3) {   // ⚠️ capacité réduite à 3 comme demandé
+            throw new ZooFullException();
+        }
+
+        // ✅ Vérifier doublon
+        if (this.searchAnimal(a) != -1) {
+            return;
+        }
+
+        this.Animals[this.cac] = a;
+        this.cac++;
     }
 
     public void setName(String n) {
