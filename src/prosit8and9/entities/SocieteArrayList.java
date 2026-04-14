@@ -1,8 +1,8 @@
-package prosit8.entities;
+package prosit8and9.entities;
 
 import java.util.*;
 
-public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Employe> {
+public class SocieteArrayList implements IGestion<Employe> {
 
     private ArrayList<Employe> list;
 
@@ -11,8 +11,8 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
     }
 
     @Override
-    public void ajouterEmploye(Employe e) {
-        list.add(e);
+    public void ajouterEmploye(Employe t) {
+        list.add(t);
     }
 
     @Override
@@ -26,22 +26,17 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
     }
 
     @Override
-    public boolean rechercherEmploye(Employe e) {
-        return list.contains(e);
+    public boolean rechercherEmploye(Employe t) {
+        return list.contains(t); // utilise equals()
     }
 
     @Override
-    public void supprimerEmploye(Employe e) {
-        list.remove(e);
+    public void supprimerEmploye(Employe t) {
+        list.remove(t);
     }
 
     @Override
     public void displayEmploye() {
-        if (list.isEmpty()) {
-            System.out.println("Liste vide");
-            return;
-        }
-
         for (Employe e : list) {
             System.out.println(e);
         }
@@ -59,31 +54,13 @@ public class SocieteArrayList implements IGestion<Employe>, IRechercheAvancee<Em
             public int compare(Employe e1, Employe e2) {
 
                 int dep = e1.getNomDepartement().compareTo(e2.getNomDepartement());
-                if (dep != 0) {
-                    return dep;
-                }
+                if (dep != 0) return dep;
 
                 int grade = e1.getGrade() - e2.getGrade();
-                if (grade != 0) {
-                    return grade;
-                }
+                if (grade != 0) return grade;
 
                 return e1.getNom().compareTo(e2.getNom());
             }
         });
-    }
-
-    @Override
-    public List<Employe> rechercherParDepartement(String nomDepartement) {
-
-        List<Employe> result = new ArrayList<>();
-
-        for (Employe e : list) {
-            if (e.getNomDepartement().equalsIgnoreCase(nomDepartement)) {
-                result.add(e);
-            }
-        }
-
-        return result;
     }
 }

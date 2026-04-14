@@ -1,4 +1,4 @@
-package prosit8.entities;
+package prosit8and9.entities;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package prosit8.entities;
+package prosit8and9.entities;
 
 public class Employe implements Comparable<Employe> {
 
@@ -59,11 +59,23 @@ public class Employe implements Comparable<Employe> {
         this.grade = grade;
     }
 
+    // equals selon id + nom
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        Employe e = (Employe) obj;
+
+        return this.id == e.id && this.nom.equals(e.nom);
+    }
+
     @Override
     public String toString() {
         return id + " | " + nom + " | " + prenom + " | " + nomDepartement + " | " + grade;
     }
 
+    // tri naturel par id
     @Override
     public int compareTo(Employe o) {
         return this.id - o.id;
